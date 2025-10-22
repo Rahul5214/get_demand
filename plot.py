@@ -3,13 +3,14 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 
 source_demand_file_15_min = Path(r"Combined_Demand_Data_01-01-2022_21-10-2025.csv")
-
+output_graph_folder = Path("output_graphs1")
+output_graph_folder.mkdir(exist_ok=True)
 # Read CSV
 df = pd.read_csv(source_demand_file_15_min, parse_dates=["Date"], dayfirst=True)
 
 df["year"] = df["Date"].dt.year
 
-states = ["Punjab", "Haryana"]
+states = ["Punjab", "Haryana", "Rajasthan", "Delhi", "UP", "Uttarakhand", "HP", "J&K", "CHD", "Total NR"]
 years = [2022, 2023, 2024, 2025]
 
 granularity_days = 1  # change to 10 or 15 for 10-day or 15-day average
@@ -37,4 +38,7 @@ for state in states:
     plt.grid(True)
     plt.legend()
     plt.tight_layout()
-    plt.show()
+    # plt.show()
+    # save
+    plt.savefig(output_graph_folder / f"{state}_demand_{granularity_days}_day_average.png")
+print("Graphs saved successfully.")
