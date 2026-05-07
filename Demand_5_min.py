@@ -11,11 +11,10 @@ Source_demand_folder_5_min = Path(r"\\192.168.50.247\scadashare\Dataonline\LoadA
 
 
 # Get user input for start and end dates
-start_date_str = input("Enter the start date (DD-MM-YYYY): ")
-end_date_str = input("Enter the end date (DD-MM-YYYY): ")
 
-# start_date_str = "06-12-2025"
-# end_date_str = "07-12-2025"
+
+start_date_str = "02-05-2026"
+end_date_str = "02-05-2026"
 # Convert input strings to datetime objects
 start_date = datetime.strptime(start_date_str, "%d-%m-%Y")
 end_date = datetime.strptime(end_date_str, "%d-%m-%Y")
@@ -78,7 +77,9 @@ def get_demand_df(start_date, end_date):
 print("Creating and combining 5 min demand data ...")
 combined_demand_df = get_demand_df(start_date, end_date)
 print("Cleaning spikes from combined data ...")
-cleaned_past_demand_df = clean_spikes_online(combined_demand_df, time_col="DateTime", value_col="Total NR", tol=0.40, window=5, min_count=3, cleaned_col="Total NR_Cleaned")
+cleaned_past_demand_df = clean_spikes_online(
+    combined_demand_df, time_col="DateTime", value_col="Total NR", tol=0.40, window=5, min_count=3, cleaned_col="Total NR_Cleaned"
+)
 
 cleaned_past_demand_df.to_excel(output_file_path, index=False)
 print(f"Cleaned data saved to {output_file_path}")
