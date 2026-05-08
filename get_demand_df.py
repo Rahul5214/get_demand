@@ -13,7 +13,7 @@ end_date_obj = datetime.strptime(end_date_str, "%d-%m-%Y")
 
 Source_demand_folder_15_min = Path(r"\\192.168.50.237\share\Dataonline\Kreate")  # 15 min data
 Source_demand_folder_5_min = Path(r"\\192.168.50.247\scadashare\Dataonline\LoadActual")  # 5 min data
-output_dir = Path("Combined_Demand_Data_dir")
+output_dir = Path(r"D:\Automation codes main\get_demand\Combined_Demand_Data_dir")
 output_dir.mkdir(exist_ok=True)
 output_file_path_15_min = output_dir / f"15_min_Combined_Demand_Data_{start_date_str}_to_{end_date_str}.xlsx"
 output_file_path_5_min = output_dir / f"5_min_Combined_Demand_Data_{start_date_str}_to_{end_date_str}.xlsx"
@@ -66,16 +66,22 @@ def get_demand_df(start_date_obj, end_date_obj, Source_demand_folder, output_fil
             )
 
     combined_demand_df.to_excel(output_file_path, index=False)
-    print(f"Cleaned data saved to {output_file_path}")
+    print(f"✅ Cleaned Demand data saved to {output_file_path}")
     return combined_demand_df
 
 
 def get_demand_15_min(start_date_obj, end_date_obj):
+    start_date_str = start_date_obj.strftime("%d-%m-%Y")
+    end_date_str = end_date_obj.strftime("%d-%m-%Y")
+    output_file_path_15_min = output_dir / f"15_min_Combined_Demand_Data_{start_date_str}_to_{end_date_str}.xlsx"
     combined_demand_df = get_demand_df(start_date_obj, end_date_obj, Source_demand_folder_15_min, output_file_path_15_min, "DATAACTUALTODAY", 96, 11)
     return combined_demand_df
 
 
 def get_demand_5_min(start_date_obj, end_date_obj):
+    start_date_str = start_date_obj.strftime("%d-%m-%Y")
+    end_date_str = end_date_obj.strftime("%d-%m-%Y")
+    output_file_path_5_min = output_dir / f"5_min_Combined_Demand_Data_{start_date_str}_to_{end_date_str}.xlsx"
     combined_demand_df = get_demand_df(start_date_obj, end_date_obj, Source_demand_folder_5_min, output_file_path_5_min, "LOADACTUAL", 288, 12)
     return combined_demand_df
 
@@ -85,3 +91,5 @@ if __name__ == "__main__":
     combined_demand_15_min_df = get_demand_15_min(start_date_obj, end_date_obj)
     print("Creating and combining 5 min demand data ...")
     combined_demand_5_min_df = get_demand_5_min(start_date_obj, end_date_obj)
+
+# print right tick emoji
