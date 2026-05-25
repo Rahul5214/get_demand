@@ -1,0 +1,10 @@
+# Excel and other data files
+*.xlsx
+*.xls
+*.csv
+*.json
+
+# Output artifacts
+*.png
+*.pdf
+*.svg

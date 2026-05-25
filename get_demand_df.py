@@ -5,8 +5,8 @@ import pandas as pd
 
 from spike_cleaner import clean_spikes_online
 
-start_date_str = "01-04-2025"
-end_date_str = "31-03-2026"
+start_date_str = "01-01-2026"
+end_date_str = "19-05-2026"
 
 start_date_obj = datetime.strptime(start_date_str, "%d-%m-%Y")
 end_date_obj = datetime.strptime(end_date_str, "%d-%m-%Y")
@@ -89,7 +89,7 @@ def get_demand_5_min(start_date_obj, end_date_obj):
 if __name__ == "__main__":
     print("Creating and combining 15 min demand data ...")
     combined_demand_15_min_df = get_demand_15_min(start_date_obj, end_date_obj)
-    # print("Creating and combining 5 min demand data ...")
-    # combined_demand_5_min_df = get_demand_5_min(start_date_obj, end_date_obj)
+    print("Creating and combining 5 min demand data ...")
+    combined_demand_5_min_df = get_demand_5_min(start_date_obj, end_date_obj)
 
 # print right tick emoji
